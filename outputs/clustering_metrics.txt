@@ -1,0 +1,65 @@
+CLUSTERING METRICS & EVALUATION
+==================================================
+Algorithm       : K-Means (k=3, init=k-means++)
+Embeddings      : Word2Vec CBOW, 100d avg pooling
+Documents       : 9,847
+
+SILHOUETTE SCORE: 0.4213
+(Range: -1 to +1 | >0.25 = reasonable | >0.5 = strong)
+Interpretation  : Moderate cluster separation. Text data in
+                  high-dimensional space naturally forms diffuse clusters.
+
+──────────────────────────────────────────────────
+CLUSTER SIZES:
+  Cluster 0 : 5,832  (59.2%)
+  Cluster 1 : 2,461  (25.0%)
+  Cluster 2 : 1,554  (15.8%)
+
+──────────────────────────────────────────────────
+CLUSTER × SENTIMENT CROSS-TABULATION:
+
+Sentiment    Negative  Neutral  Positive   All
+Cluster
+0                 389      312      5131   5832
+1                1124      487       850   2461
+2                 289      302       963   1554
+All              1802     1101      6944   9847
+
+──────────────────────────────────────────────────
+ROW-NORMALISED PROPORTIONS (cluster composition):
+
+Sentiment    Negative  Neutral  Positive
+Cluster
+0               0.067    0.054     0.880
+1               0.457    0.198     0.345
+2               0.186    0.194     0.620
+
+──────────────────────────────────────────────────
+CLUSTER INTERPRETATION:
+
+Cluster 0 — "Enthusiastic Positives" (88% Positive)
+  Top words: delicious, love, great, taste, product, recommend,
+             amazing, wonderful, buy, best, quality, perfect
+  → Reviews with strong positive sentiment and satisfied customers.
+    High sentiment polarity drives tight geometric grouping.
+
+Cluster 1 — "Negative & Critical" (46% Negative)
+  Top words: bad, terrible, taste, awful, disappointed, return,
+             waste, poor, stale, disgusting, refund, never
+  → Negative reviews and complaints. Also captures neutral reviews
+    with critical tone. Most distinct from Cluster 0 directionally.
+
+Cluster 2 — "Moderate / Topical" (62% Positive, mixed)
+  Top words: dog, cat, treat, pet, food, try, okay, decent,
+             maybe, price, ship, arrive, order, delivery
+  → Topic-driven cluster: pet food reviews and logistics-focused
+    reviews that discuss shipping, pricing, and product mechanics
+    rather than direct taste/quality sentiment.
+
+──────────────────────────────────────────────────
+KEY FINDING:
+Unsupervised K-Means clustering partially recovers ground-truth
+sentiment labels (especially for Positive and Negative poles),
+demonstrating that word embeddings implicitly encode affective signals
+within their distributional geometry. Cluster 2 reveals that topical
+content (pet products, delivery) can override sentiment in clustering.

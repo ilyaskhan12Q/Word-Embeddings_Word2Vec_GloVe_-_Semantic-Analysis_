@@ -1,0 +1,24 @@
+# Data files (too large for git)
+data/Reviews.csv
+data/glove.6B*.txt
+data/glove.6B.zip
+
+# Trained models (regenerate by running notebook)
+models/*.model
+models/*.npy
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.env
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.jupyter/
